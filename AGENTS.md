@@ -12,4 +12,4 @@
 
 ## Exceptions to the Skill
 
-- Scala stays on 3.9.0: Scala Native 0.5.12 has no final `scala3lib_native0.5_3` for 3.10.0 (only 3.10.0-RC1..RC3). Bump Scala once Scala Native publishes it (CI's `nativeLink` fails with "Not found" otherwise).
+- Scala stays on 3.9.0: Scala Native 0.5.13 has no `scala3lib_native0.5_3` for 3.10.x (checked 2026-12-07: 3.10.0 and 3.10.1 are missing). Bump Scala once Scala Native publishes it (CI's `nativeLink` fails with "Not found" otherwise).
