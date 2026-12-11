@@ -17,6 +17,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Bound a hung download or link well below GitHub's 6 h default.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -47,12 +49,17 @@ jobs:
       # root project a Scala Native app, so `compile` and `nativeLink` are
       # unscoped. The apt-installed liburing.a (/usr/lib/x86_64-linux-gnu) is
       # detected too, so liburing is statically linked.
-      - name: Compile
-        run: sbt compile
-
-      # Links the native executable end-to-end — the meaningful CI gate. Mirrors
-      # the Heroku slug: liburing is statically linked (liburing.a detected) so the
-      # binary is self-contained, exactly as buildpack-scala-native builds it on
-      # heroku-24 (also Ubuntu 24.04).
-      - name: Link native binary
-        run: sbt nativeLink
+      #
+      # `--server` runs sbt in the foreground. By default sbt 2 starts a thin
+      # client that waits at most 300 s for a background server; on a cold
+      # cache (e.g. after an sbt or dependency bump) the server is still
+      # downloading sbt and the build's dependencies by then, and the step fails
+      # with "sbt server did not start within 300 seconds". One invocation also
+      # loads the build once for both tasks.
+      #
+      # nativeLink links the native executable end-to-end, the meaningful CI
+      # gate. It mirrors the Heroku slug: liburing is statically linked
+      # (liburing.a detected) so the binary is self-contained, exactly as
+      # buildpack-scala-native builds it on heroku-24 (also Ubuntu 24.04).
+      - name: Compile and link native binary
+        run: sbt --server compile nativeLink
