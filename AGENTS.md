@@ -9,7 +9,3 @@
 - Maintenance routine: `.factory/MAINTENANCE.md` (weekly), following the `zen-of-projects` Skill.
 
 - Validation: `./sbta "Test / compile; testFull"` (no `stage` task: there is no sbt-native-packager; Heroku builds with `nativeLink`).
-
-## Exceptions to the Skill
-
-- Scala stays on 3.9.0: Scala Native 0.5.13 has no `scala3lib_native0.5_3` for 3.10.x (checked 2026-12-07: 3.10.0 and 3.10.1 are missing). Bump Scala once Scala Native publishes it (CI's `nativeLink` fails with "Not found" otherwise).

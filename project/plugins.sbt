@@ -1,4 +1,4 @@
-addSbtPlugin("org.scala-native" % "sbt-scala-native" % "0.5.13")
+addSbtPlugin("org.scala-native" % "sbt-scala-native" % "0.5.14")
 
 // Hot reload for local JVM dev: `./sbt ~cimdtest/runReload` restarts the app
 // on source changes. sbt 2.x plugin (revolver-style); auto-activates on JVM rows.
